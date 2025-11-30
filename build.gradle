@@ -132,6 +132,11 @@ repositories {
     // flatDir {
     //     dir 'libs'
     // }
+
+    //for GameStages
+    maven {
+        url 'https://maven.blamejared.com'
+    }
 }
 
 dependencies {
@@ -161,6 +166,9 @@ dependencies {
     // For more info:
     // http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html
     // http://www.gradle.org/docs/current/userguide/dependency_management.html
+
+    //for GameStages
+    compileOnly "net.darkhax.gamestages:GameStages-Forge-${minecraft_version}:${version_gamestages}"
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.
