@@ -16,10 +16,7 @@ public class OnRespawnCommandsMod
 
     public OnRespawnCommandsMod(FMLJavaModLoadingContext context)
     {
-        IEventBus modEventBus = context.getModEventBus();
-
-        context.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
-
+        context.registerConfig(ModConfig.Type.SERVER, Config.SPEC);
         MinecraftForge.EVENT_BUS.register(this);
     }
 

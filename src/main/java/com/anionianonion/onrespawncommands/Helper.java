@@ -20,7 +20,8 @@ public class Helper {
         CommandDispatcher<CommandSourceStack> dispatcher = server.getCommands().getDispatcher();
         //if the commands executed should require permissions, the former (in front of :)
         //if it doesn't, the latter (behind the :)
-        CommandSourceStack serverSource = needPerms ? player.createCommandSourceStack() : server.createCommandSourceStack();
+        CommandSourceStack source = needPerms ? player.createCommandSourceStack() : server.createCommandSourceStack();
+        CommandSourceStack silentSource = source.withSuppressedOutput();
 
         //normal command handling for any player
         for (String commandString : commands) {
@@ -30,7 +31,7 @@ public class Helper {
                     commandString = commandString.replaceAll("@s", player.getName().getString());
                 }
 
-                ParseResults<CommandSourceStack> parseResults = dispatcher.parse(commandString, serverSource);
+                ParseResults<CommandSourceStack> parseResults = dispatcher.parse(commandString, silentSource);
                 server.getCommands().performCommand(parseResults, commandString);
             } catch (Exception e) {
                 // Handle command execution errors
@@ -41,18 +42,28 @@ public class Helper {
 
     protected static void executeGameStageCommands(ServerPlayer player, JsonObject gameStageJson) {
 
-        List<String> serverSideCommands = new ArrayList<>();
-        var serverSideCommandsJson = gameStageJson.getAsJsonArray("serverSideCommands");
-        for(var element : serverSideCommandsJson) {
-            serverSideCommands.add(element.getAsString());
-        }
-        executeServerCommands(player, serverSideCommands, false);
+        try {
+            Thread.sleep(10);
 
-        List<String> playerSideCommands = new ArrayList<>();
-        var playerSideCommandsJson = gameStageJson.getAsJsonArray("playerSideCommands");
-        for(var element : playerSideCommandsJson) {
-            playerSideCommands.add(element.getAsString());
+            List<String> serverSideCommands = new ArrayList<>();
+            var serverSideCommandsJson = gameStageJson.getAsJsonArray("serverSideCommands");
+            for(var element : serverSideCommandsJson) {
+                serverSideCommands.add(element.getAsString());
+            }
+            executeServerCommands(player, serverSideCommands, false);
+
+            List<String> playerSideCommands = new ArrayList<>();
+            var playerSideCommandsJson = gameStageJson.getAsJsonArray("playerSideCommands");
+            for(var element : playerSideCommandsJson) {
+                playerSideCommands.add(element.getAsString());
+            }
+            executeServerCommands(player, playerSideCommands, true);
         }
-        executeServerCommands(player, playerSideCommands, true);
+        catch (InterruptedException e) {
+            // Restore interrupted status
+            Thread.currentThread().interrupt();
+            System.err.println("Thread was interrupted during sleep.");
+        }
+
     }
 }
