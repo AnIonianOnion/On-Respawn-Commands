@@ -19,10 +19,12 @@ public class EventHandler {
         executeServerCommands(serverPlayer, Config.commandsToExecuteAsPlayer, true);
 
         //GameStage-specific command handling
-        for(var gameStageJson : Config.gameStageCommandsJson) {
-            String gameStage = gameStageJson.get("gameStageName").getAsString();
-            if(GameStageHelper.hasStage(serverPlayer, gameStage)) {
-                Helper.executeGameStageCommands(serverPlayer, gameStageJson);
+        if(OnRespawnCommandsMod.IS_GAME_STAGES_ENABLED) {
+            for(var gameStageJson : Config.gameStageCommandsJson) {
+                String gameStage = gameStageJson.get("gameStageName").getAsString();
+                if(GameStageHelper.hasStage(serverPlayer, gameStage)) {
+                    Helper.executeGameStageCommands(serverPlayer, gameStageJson);
+                }
             }
         }
     }
