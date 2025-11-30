@@ -28,7 +28,10 @@ public class Config {
                 .defineListAllowEmpty("commandsToExecuteAsPlayer", List.of(), Config::isValidString);
 
         GAME_STAGE_COMMANDS = BUILDER
-                .comment("If a player has a specific GameStage, they will execute the commands associated with each GameStage, the same way as the rules above. I highly recommend editing this with the JSONinja plugin in IntelliJ.")
+                .comment("If a player has a specific GameStage, they will execute the commands associated with each GameStage, the same way as the rules above. " +
+                        "\nI highly recommend editing this with the JSONinja plugin in IntelliJ." +
+                        "\nMake sure this is a list of JSON object strings, that is a list of strings starting with { and ending with }. " +
+                        "\nRemember to escape double quotation marks, and have the keys: gameStageName, serverSideCommands, and playerSideCommands.")
                 .defineListAllowEmpty("gameStageCommands", List.of("{\"gameStageName\":\"stage1\",\"serverSideCommands\":[\"command1\",\"command2\",\"command3\"],\"playerSideCommands\":[\"commandA\",\"commandB\",\"commandC\"]}"), Config::isValidJson);
     }
 
