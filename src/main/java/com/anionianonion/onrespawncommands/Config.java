@@ -20,11 +20,15 @@ public class Config {
 
     static {
         COMMANDS_TO_EXECUTE_BY_SERVER = BUILDER
-                .comment("A list of commands that the server should execute for the player when they respawn. Player op levels are not checked.")
+                .comment("A list of commands that the server should execute for the player when they respawn. Player op levels are not checked." +
+                        "\nFor this, you don't need to escape the double quotes by adding a \\ in front of the String, as this is just a simple String." +
+                        "\nExamples: [\"tp @s {your_x} {your_y} {your_z}\", \"execute as @s run {your_command}\"]")
                 .defineList("commandsToExecuteByServer", List.of("examplecommand"), Config::isValidString);
 
         COMMANDS_TO_EXECUTE_AS_PLAYER = BUILDER
-                .comment("A list of commands that the player executes when they respawn. Player op levels are checked.")
+                .comment("A list of commands that the player executes when they respawn. Player op levels are checked. " +
+                        "\nYou don't need to escape the double quotes for this either" +
+                        "\nExample (this command doesn't exist in Vanilla): [\"home\"]")
                 .defineList("commandsToExecuteAsPlayer", List.of("examplecommand"), Config::isValidString);
 
         GAME_STAGE_COMMANDS = BUILDER
